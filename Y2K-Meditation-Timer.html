@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<!-- ============ SEO ============ -->
+<title>Y2K Meditation Timer — Free Online Meditation & Mindfulness Timer</title>
+<meta name="description" content="Y2K Meditation Timer is a free, lightweight online meditation timer with a calming mountain-top nature scene. Choose any duration from 1 minute to 2 hours, breathe, and let a gentle bell mark the end of your session. Works on PC, Mac, and Android.">
+<meta name="keywords" content="meditation timer, mindfulness timer, online meditation timer, nature meditation app, free meditation timer, breathing timer, relaxation timer, meditation bell, focus timer, Y2K meditation timer, Vikram">
+<meta name="author" content="Vikram">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f2942">
+<link rel="canonical" href="https://y2kmeditationtimer.app/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Y2K Meditation Timer — Meditate on a Mountain Top">
+<meta property="og:description" content="A free, calming online meditation timer set atop a nature mountain scene overlooking a quiet valley town. Pick 1 minute to 2 hours and let the bell guide you back.">
+<meta property="og:site_name" content="Y2K Meditation Timer">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Y2K Meditation Timer">
+<meta name="twitter:description" content="Free online meditation timer with a peaceful mountain-top nature scene. 1 minute to 2 hours, with a gentle closing bell.">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Y2K Meditation Timer",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any (Web, PC, Android, iOS)",
+  "description": "A free, lightweight online meditation timer with a nature mountain-top theme. Set any duration from 1 minute to 2 hours and finish with a gentle bell.",
+  "author": {
+    "@type": "Person",
+    "name": "Vikram"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --sky-deep:#0c2338;
+    --sky-mid:#2c6e8f;
+    --sky-horizon:#f0c67e;
+    --mtn-far:#3a6b64;
+    --mtn-mid:#1e4d3f;
+    --mtn-near:#0e2620;
+    --jade:#7ee8c7;
+    --jade-dim:#4fae95;
+    --neon-cyan:#4ff3ff;
+    --neon-magenta:#ff4fd8;
+    --neon-violet:#b98bff;
+    --glass-fill: rgba(255,255,255,0.10);
+    --glass-fill-strong: rgba(255,255,255,0.16);
+    --glass-border: rgba(255,255,255,0.28);
+    --ink:#eef7f3;
+    --ink-dim:#c7dcd6;
+    --shadow: 0 20px 60px rgba(4,20,24,0.45);
+    --radius-xl: 36px;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Manrope', system-ui, sans-serif;
+    color:var(--ink);
+    overflow-x:hidden;
+    background:var(--sky-deep);
+  }
+
+  /* ---------- Background scene ---------- */
+  .scene{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+  }
+  .scene svg{
+    width:100%;
+    height:100%;
+    display:block;
+  }
+  .bird{
+    animation: driftBird 26s linear infinite;
+    opacity:0.85;
+  }
+  .bird.b2{ animation-duration:34s; animation-delay:-6s; }
+  .bird.b3{ animation-duration:22s; animation-delay:-14s; }
+  @keyframes driftBird{
+    from{ transform:translateX(-8%);}
+    to{ transform:translateX(108%);}
+  }
+  .glow-sun{
+    animation: pulseSun 8s ease-in-out infinite;
+    transform-origin:center;
+  }
+  @keyframes pulseSun{
+    0%,100%{ opacity:1; }
+    50%{ opacity:0.82; }
+  }
+  .twinkle{ animation: twinkle 3.6s ease-in-out infinite; }
+  .twinkle:nth-child(odd){ animation-delay:1.1s; }
+  .twinkle:nth-child(3n){ animation-delay:2s; }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.35; }
+    50%{ opacity:1; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .bird, .glow-sun, .twinkle{ animation:none !important; }
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:28px 16px 20px;
+  }
+
+  .visually-hidden{
+    position:absolute; width:1px; height:1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;
+  }
+
+  /* ---------- The glass platform card ---------- */
+  .platform{
+    width:100%;
+    max-width:430px;
+    background: linear-gradient(180deg, var(--glass-fill-strong), var(--glass-fill));
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius-xl);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,0.35),
+      0 0 0 1px rgba(79,243,255,0.18),
+      0 0 30px rgba(79,243,255,0.16),
+      0 0 55px rgba(255,79,216,0.12);
+    padding:26px 22px 22px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    animation: neonPulse 6s ease-in-out infinite;
+  }
+  @keyframes neonPulse{
+    0%,100%{
+      box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,0.35),
+        0 0 0 1px rgba(79,243,255,0.18), 0 0 30px rgba(79,243,255,0.16), 0 0 55px rgba(255,79,216,0.12);
+    }
+    50%{
+      box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,0.35),
+        0 0 0 1px rgba(255,79,216,0.22), 0 0 38px rgba(255,79,216,0.22), 0 0 65px rgba(79,243,255,0.18);
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .platform{ animation:none; }
+  }
+  .platform::before{
+    content:"";
+    position:absolute;
+    top:-40%; left:-20%;
+    width:70%; height:70%;
+    background: radial-gradient(circle, rgba(255,255,255,0.28), transparent 70%);
+    pointer-events:none;
+  }
+
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--neon-cyan);
+    font-weight:700;
+    margin:0 0 6px;
+    text-shadow:0 0 10px rgba(79,243,255,0.6);
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(24px, 6vw, 30px);
+    margin:0 0 4px;
+    letter-spacing:-0.01em;
+  }
+  h1 .neon-y2k{
+    background:linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 0 18px rgba(255,79,216,0.35);
+    animation: flicker 5s ease-in-out infinite;
+  }
+  @keyframes flicker{
+    0%,19%,21%,23%,80%,100%{ opacity:1; }
+    20%,22%{ opacity:0.72; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    h1 .neon-y2k{ animation:none; }
+  }
+  .tagline{
+    margin:0 0 22px;
+    font-size:13.5px;
+    color:var(--ink-dim);
+    line-height:1.5;
+  }
+
+  /* ---------- Ring ---------- */
+  .ring-wrap{
+    position:relative;
+    width:min(72vw, 250px);
+    height:min(72vw, 250px);
+    margin:0 auto 22px;
+  }
+  .ring-wrap svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .ring-track{ fill:none; stroke:rgba(255,255,255,0.16); stroke-width:10; }
+  .ring-progress{
+    fill:none;
+    stroke:url(#ringGrad);
+    stroke-width:10;
+    stroke-linecap:round;
+    transition: stroke-dashoffset 0.25s linear;
+    filter: drop-shadow(0 0 8px rgba(79,243,255,0.55)) drop-shadow(0 0 14px rgba(255,79,216,0.35));
+  }
+  .ring-center{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:4px;
+  }
+  .time-display{
+    font-family:'Fraunces', serif;
+    font-variant-numeric: tabular-nums;
+    font-size:clamp(34px, 10vw, 46px);
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .state-label{
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    margin-bottom:22px;
+  }
+  button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+    outline-offset:2px;
+  }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+    color:#0c1b2b;
+    font-weight:800;
+    font-size:15px;
+    padding:13px 30px;
+    border-radius:999px;
+    box-shadow:0 8px 22px rgba(255,79,216,0.35), 0 0 22px rgba(79,243,255,0.4);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:active{ transform:scale(0.96); }
+  .btn-ghost{
+    background:rgba(255,255,255,0.12);
+    border:1px solid var(--glass-border);
+    color:var(--ink);
+    font-weight:700;
+    font-size:14px;
+    padding:13px 20px;
+    border-radius:999px;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .btn-ghost:active{ transform:scale(0.96); background:rgba(255,255,255,0.2); }
+  .btn-ghost:disabled, .btn-primary:disabled{ opacity:0.45; cursor:not-allowed; }
+
+  /* ---------- Duration chips ---------- */
+  .section-label{
+    font-size:11.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--neon-cyan);
+    font-weight:700;
+    margin:0 0 10px;
+    text-align:left;
+    text-shadow:0 0 8px rgba(79,243,255,0.5);
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:18px;
+  }
+  .chip{
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.22);
+    color:var(--ink);
+    font-size:13px;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:var(--radius-md);
+    transition:background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+  }
+  .chip:hover{ background:rgba(255,255,255,0.2); }
+  .chip.active{
+    background:linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+    border-color:transparent;
+    color:#0c1b2b;
+    box-shadow:0 0 14px rgba(255,79,216,0.4);
+  }
+  .chip:active{ transform:scale(0.94); }
+
+  .custom-duration{
+    text-align:left;
+    margin-bottom:4px;
+  }
+  .custom-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:8px;
+  }
+  .custom-row span{ font-size:13px; color:var(--ink-dim); }
+  .custom-row strong{ color:var(--ink); font-size:14px; }
+  input[type="range"]{
+    -webkit-appearance:none;
+    appearance:none;
+    width:100%;
+    height:6px;
+    border-radius:6px;
+    background:rgba(255,255,255,0.2);
+    outline:none;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:20px; height:20px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+    border:3px solid #0c1b2b;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,0.35), 0 0 10px rgba(255,79,216,0.5);
+  }
+  input[type="range"]::-moz-range-thumb{
+    width:20px; height:20px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+    border:3px solid #0c1b2b;
+    cursor:pointer;
+  }
+
+  .footer-note{
+    margin-top:24px;
+    font-size:11.5px;
+    color:var(--ink-dim);
+    line-height:1.6;
+  }
+  .footer-note b{ color:var(--neon-cyan); font-weight:700; text-shadow:0 0 6px rgba(79,243,255,0.5); }
+
+  .youtube-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:18px;
+    padding:10px 20px;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:13px;
+    color:var(--ink);
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(79,243,255,0.4);
+    box-shadow:0 0 14px rgba(79,243,255,0.28), 0 0 22px rgba(255,79,216,0.18);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .youtube-badge:hover, .youtube-badge:focus-visible{
+    transform:translateY(-1px);
+    box-shadow:0 0 20px rgba(79,243,255,0.45), 0 0 32px rgba(255,79,216,0.3);
+  }
+  .youtube-badge svg{ flex-shrink:0; }
+  .youtube-badge .handle{
+    background:linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  site-footer, footer{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-dim);
+    padding:6px 16px 22px;
+  }
+  footer a{ color:var(--jade); text-decoration:none; }
+
+  @media (max-width:380px){
+    .platform{ padding:22px 16px 18px; }
+    .controls{ gap:8px; }
+    .btn-primary{ padding:12px 22px; }
+    .btn-ghost{ padding:12px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= Nature background scene ================= -->
+<div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0c2338"/>
+        <stop offset="45%" stop-color="#2c6e8f"/>
+        <stop offset="78%" stop-color="#5fa5a6"/>
+        <stop offset="100%" stop-color="#f0c67e"/>
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff6da" stop-opacity="0.95"/>
+        <stop offset="60%" stop-color="#f0c67e" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#f0c67e" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3a6b64"/>
+        <stop offset="100%" stop-color="#2a5850"/>
+      </linearGradient>
+      <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e4d3f"/>
+        <stop offset="100%" stop-color="#153a30"/>
+      </linearGradient>
+      <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4ff3ff"/>
+        <stop offset="100%" stop-color="#ff4fd8"/>
+      </linearGradient>
+      <filter id="neonBlur" x="-20%" y="-500%" width="140%" height="1100%">
+        <feGaussianBlur stdDeviation="4"/>
+      </filter>
+    </defs>
+
+    <!-- sky -->
+    <rect x="0" y="0" width="1600" height="1000" fill="url(#sky)"/>
+
+    <!-- sun -->
+    <g class="glow-sun">
+      <circle cx="1180" cy="230" r="160" fill="url(#sunGlow)"/>
+      <circle cx="1180" cy="230" r="46" fill="#fff8e6"/>
+    </g>
+
+    <!-- neon horizon glow: a soft Y2K synthwave accent line where sky meets the valley -->
+    <line x1="0" y1="610" x2="1600" y2="610" stroke="#ff4fd8" stroke-width="2" opacity="0.35" filter="url(#neonBlur)"/>
+    <line x1="0" y1="614" x2="1600" y2="614" stroke="#4ff3ff" stroke-width="1.4" opacity="0.3" filter="url(#neonBlur)"/>
+
+    <!-- birds -->
+    <g stroke="#0c2338" stroke-width="4" fill="none" stroke-linecap="round">
+      <path class="bird b1" d="M120,190 q14,-18 28,0 q14,-18 28,0"/>
+      <path class="bird b2" d="M420,140 q12,-15 24,0 q12,-15 24,0"/>
+      <path class="bird b3" d="M700,230 q10,-13 20,0 q10,-13 20,0"/>
+    </g>
+
+    <!-- far mountains -->
+    <path fill="url(#mtnFar)" d="M0,560 L120,440 L260,530 L420,380 L560,520 L720,410 L900,540 L1080,420 L1260,540 L1440,430 L1600,540 L1600,1000 L0,1000 Z"/>
+
+    <!-- valley town, nestled between far and near mountains -->
+    <g opacity="0.95">
+      <rect x="560" y="640" width="34" height="46" fill="#123027"/>
+      <rect x="604" y="655" width="26" height="31" fill="#0f2a22"/>
+      <rect x="640" y="635" width="30" height="51" fill="#123027"/>
+      <rect x="682" y="660" width="22" height="26" fill="#0f2a22"/>
+      <rect x="714" y="645" width="28" height="41" fill="#123027"/>
+      <rect x="752" y="662" width="24" height="24" fill="#0f2a22"/>
+      <rect x="790" y="640" width="32" height="46" fill="#123027"/>
+      <rect x="832" y="658" width="24" height="28" fill="#0f2a22"/>
+      <rect x="868" y="648" width="30" height="38" fill="#123027"/>
+      <rect x="908" y="663" width="22" height="23" fill="#0f2a22"/>
+      <rect x="940" y="642" width="28" height="44" fill="#123027"/>
+      <rect x="978" y="659" width="24" height="27" fill="#0f2a22"/>
+      <!-- neon twinkling windows -->
+      <g>
+        <rect class="twinkle" x="568" y="650" width="6" height="6" fill="#ff4fd8"/>
+        <rect class="twinkle" x="580" y="662" width="6" height="6" fill="#4ff3ff"/>
+        <rect class="twinkle" x="649" y="646" width="6" height="6" fill="#ffd98a"/>
+        <rect class="twinkle" x="649" y="662" width="6" height="6" fill="#ff4fd8"/>
+        <rect class="twinkle" x="722" y="655" width="6" height="6" fill="#4ff3ff"/>
+        <rect class="twinkle" x="799" y="650" width="6" height="6" fill="#ffd98a"/>
+        <rect class="twinkle" x="807" y="666" width="6" height="6" fill="#ff4fd8"/>
+        <rect class="twinkle" x="876" y="658" width="6" height="6" fill="#4ff3ff"/>
+        <rect class="twinkle" x="948" y="652" width="6" height="6" fill="#ffd98a"/>
+        <rect class="twinkle" x="985" y="668" width="6" height="6" fill="#ff4fd8"/>
+      </g>
+      <!-- little steeple accent -->
+      <polygon points="668,635 678,635 673,615" fill="#123027"/>
+    </g>
+
+    <!-- mid mountains -->
+    <path fill="url(#mtnMid)" d="M0,700 L180,600 L340,690 L520,580 L700,700 L860,610 L1040,710 L1220,600 L1400,700 L1600,620 L1600,1000 L0,1000 Z"/>
+
+    <!-- near foreground mountain / meditation ledge -->
+    <path fill="#0e2620" d="M0,1000 L0,830 L140,760 L260,800 L340,740 L420,790 L480,760 Q560,745 640,760 L760,800 L900,770 L1600,860 L1600,1000 Z"/>
+
+    <!-- meditating figure silhouette on the ledge -->
+    <g transform="translate(300,712)" fill="#081a15">
+      <ellipse cx="0" cy="46" rx="42" ry="10"/>
+      <path d="M0,-6 c-14,0 -22,10 -22,22 c0,10 6,16 6,16 l-18,10 l6,10 l20,-10 c4,2 10,3 8,3 c-2,0 4,-1 8,-3 l20,10 l6,-10 l-18,-10 c0,0 6,-6 6,-16 c0,-12 -8,-22 -22,-22 z"/>
+      <circle cx="0" cy="-20" r="11"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ================= App content ================= -->
+<div class="wrap">
+  <main class="platform" role="main">
+    <p class="eyebrow">Nature &middot; Mindfulness &middot; Stillness</p>
+    <h1><span class="neon-y2k">Y2K</span> Meditation Timer</h1>
+    <p class="tagline">Sit at the mountain top, watch the valley town below, and breathe. Set your time and let the bell call you back.</p>
+
+    <div class="ring-wrap">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="ring-track" cx="100" cy="100" r="88"></circle>
+        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88"
+                stroke-dasharray="553" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="ring-center">
+        <span class="time-display" id="timeDisplay" aria-live="polite">05:00</span>
+        <span class="state-label" id="stateLabel">Ready</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-primary" id="startBtn" aria-label="Start meditation session">Begin</button>
+      <button class="btn-ghost" id="resetBtn" aria-label="Reset timer">Reset</button>
+      <button class="btn-ghost" id="testSoundBtn" aria-label="Test the bell sound" title="Test the bell sound">🔔 Test</button>
+    </div>
+
+    <section aria-labelledby="presetsLabel">
+      <p class="section-label" id="presetsLabel">Choose a duration</p>
+      <div class="chips" id="chipRow">
+        <button class="chip" data-min="1">1m</button>
+        <button class="chip" data-min="2">2m</button>
+        <button class="chip" data-min="3">3m</button>
+        <button class="chip" data-min="5">5m</button>
+        <button class="chip active" data-min="10">10m</button>
+        <button class="chip" data-min="15">15m</button>
+        <button class="chip" data-min="20">20m</button>
+        <button class="chip" data-min="30">30m</button>
+        <button class="chip" data-min="45">45m</button>
+        <button class="chip" data-min="60">1h</button>
+        <button class="chip" data-min="90">1h 30m</button>
+        <button class="chip" data-min="120">2h</button>
+      </div>
+
+      <div class="custom-duration">
+        <div class="custom-row">
+          <span>Custom (1–120 min)</span>
+          <strong id="sliderVal">10 min</strong>
+        </div>
+        <input type="range" id="durationSlider" min="1" max="120" value="10" aria-label="Custom meditation duration in minutes">
+      </div>
+    </section>
+
+    <p class="footer-note">Tip: press <b>Space</b> to start or pause. Your browser tab can be minimized — the bell will still ring when the session ends.</p>
+
+    <a class="youtube-badge" href="https://youtube.com/@y2k_channel_tamil?si=gxAhIu1q0NhRNTnk" target="_blank" rel="noopener noreferrer" aria-label="Visit the Y2K channel Tamil on YouTube (opens in a new tab)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M22.5 6.5c-.25-1.4-1.35-2.5-2.75-2.75C17.9 3.4 12 3.4 12 3.4s-5.9 0-7.75.35C2.85 4 1.75 5.1 1.5 6.5 1.15 8.35 1.15 12 1.15 12s0 3.65.35 5.5c.25 1.4 1.35 2.5 2.75 2.75C6.1 20.6 12 20.6 12 20.6s5.9 0 7.75-.35c1.4-.25 2.5-1.35 2.75-2.75.35-1.85.35-5.5.35-5.5s0-3.65-.35-5.5Z" fill="#ff4fd8"/>
+        <path d="M9.8 15.3V8.7L15.6 12l-5.8 3.3Z" fill="#0c1b2b"/>
+      </svg>
+      <span>Watch on YouTube · <span class="handle">@y2k_channel_tamil</span></span>
+    </a>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> Y2K Meditation Timer. All rights reserved. Crafted with care by <b>Vikram</b>.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const timeDisplay   = document.getElementById('timeDisplay');
+  const stateLabel    = document.getElementById('stateLabel');
+  const startBtn      = document.getElementById('startBtn');
+  const resetBtn       = document.getElementById('resetBtn');
+  const chipRow        = document.getElementById('chipRow');
+  const slider          = document.getElementById('durationSlider');
+  const sliderVal       = document.getElementById('sliderVal');
+  const ringProgress    = document.getElementById('ringProgress');
+  const yearEl          = document.getElementById('year');
+
+  yearEl.textContent = new Date().getFullYear();
+
+  const CIRCUMFERENCE = 2 * Math.PI * 88; // matches r=88 in the SVG ring
+  ringProgress.style.strokeDasharray = CIRCUMFERENCE.toFixed(2);
+
+  let totalSeconds   = 10 * 60;
+  let remaining      = totalSeconds;
+  let running        = false;
+  let tickHandle     = null;
+  let endTimestamp   = null; // wall-clock target so backgrounded tabs stay accurate
+
+  const savedMin = parseInt(localStorage.getItem('y2k_meditation_minutes'), 10);
+  if (savedMin && savedMin >= 1 && savedMin <= 120) {
+    totalSeconds = savedMin * 60;
+    remaining = totalSeconds;
+    slider.value = savedMin;
+  }
+
+  function formatTime(sec){
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = Math.floor(sec % 60).toString().padStart(2, '0');
+    return m + ':' + s;
+  }
+
+  function renderTime(){
+    timeDisplay.textContent = formatTime(remaining);
+    const fraction = totalSeconds > 0 ? remaining / totalSeconds : 0;
+    ringProgress.style.strokeDashoffset = (CIRCUMFERENCE * (1 - fraction)).toFixed(2);
+  }
+
+  function syncChipsAndSlider(minutes){
+    slider.value = minutes;
+    sliderVal.textContent = minutes + (minutes === 1 ? ' min' : ' min');
+    [...chipRow.children].forEach(chip => {
+      chip.classList.toggle('active', parseInt(chip.dataset.min, 10) === minutes);
+    });
+  }
+
+  function setDuration(minutes){
+    if (running) return;
+    totalSeconds = minutes * 60;
+    remaining = totalSeconds;
+    localStorage.setItem('y2k_meditation_minutes', String(minutes));
+    syncChipsAndSlider(minutes);
+    renderTime();
+  }
+
+  chipRow.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    setDuration(parseInt(chip.dataset.min, 10));
+  });
+
+  slider.addEventListener('input', () => {
+    const minutes = parseInt(slider.value, 10);
+    sliderVal.textContent = minutes + ' min';
+    [...chipRow.children].forEach(chip => {
+      chip.classList.toggle('active', parseInt(chip.dataset.min, 10) === minutes);
+    });
+  });
+  slider.addEventListener('change', () => {
+    setDuration(parseInt(slider.value, 10));
+  });
+
+  /* ---------- Web Audio bell (no external audio file, super lightweight) ---------- */
+  let audioCtx = null;
+  let audioUnlocked = false;
+
+  function ensureAudio(){
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    if (!audioUnlocked) {
+      // Play a near-silent buffer once to fully unlock audio on strict
+      // mobile browsers (notably iOS Safari), which won't honor
+      // oscillator.start() alone as an unlock gesture.
+      const buffer = audioCtx.createBuffer(1, 1, 22050);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(audioCtx.destination);
+      src.start(0);
+      audioUnlocked = true;
+    }
+  }
+
+  // Unlock audio on the very first user interaction anywhere on the page,
+  // not just the Start button, so a delayed alarm is never silently blocked.
+  ['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+    window.addEventListener(evt, ensureAudio, { once: true, passive: true });
+  });
+
+  function ringBell(delaySeconds){
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime + delaySeconds;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(528, now);
+    osc.frequency.exponentialRampToValueAtTime(392, now + 2.2);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.5, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 2.7);
+  }
+
+  function playAlarm(){
+    ensureAudio();
+    ringBell(0);
+    ringBell(1.4);
+    ringBell(2.8);
+  }
+
+  /* ---------- Timer engine (wall-clock based so it stays correct in background tabs) ---------- */
+  function tick(){
+    const now = Date.now();
+    remaining = Math.max(0, Math.round((endTimestamp - now) / 1000));
+    renderTime();
+    if (remaining <= 0) {
+      finishSession();
+    }
+  }
+
+  function start(){
+    if (running || remaining <= 0) return;
+    ensureAudio();
+    running = true;
+    endTimestamp = Date.now() + remaining * 1000;
+    tickHandle = setInterval(tick, 250);
+    startBtn.textContent = 'Pause';
+    stateLabel.textContent = 'Breathing';
+    slider.disabled = true;
+    [...chipRow.children].forEach(c => c.disabled = true);
+  }
+
+  function pause(){
+    running = false;
+    clearInterval(tickHandle);
+    startBtn.textContent = 'Resume';
+    stateLabel.textContent = 'Paused';
+    slider.disabled = false;
+    [...chipRow.children].forEach(c => c.disabled = false);
+  }
+
+  function finishSession(){
+    running = false;
+    clearInterval(tickHandle);
+    remaining = 0;
+    renderTime();
+    stateLabel.textContent = 'Session complete';
+    startBtn.textContent = 'Begin';
+    slider.disabled = false;
+    [...chipRow.children].forEach(c => c.disabled = false);
+    playAlarm();
+  }
+
+  function reset(){
+    running = false;
+    clearInterval(tickHandle);
+    remaining = totalSeconds;
+    renderTime();
+    startBtn.textContent = 'Begin';
+    stateLabel.textContent = 'Ready';
+    slider.disabled = false;
+    [...chipRow.children].forEach(c => c.disabled = false);
+  }
+
+  startBtn.addEventListener('click', () => {
+    if (remaining <= 0) { reset(); return; }
+    running ? pause() : start();
+  });
+
+  resetBtn.addEventListener('click', reset);
+
+  document.getElementById('testSoundBtn').addEventListener('click', () => {
+    ensureAudio();
+    ringBell(0);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
+      e.preventDefault();
+      startBtn.click();
+    }
+  });
+
+  // Keep the ring/time correct if the tab was backgrounded and throttled
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && running) tick();
+  });
+
+  syncChipsAndSlider(Math.round(totalSeconds / 60));
+  renderTime();
+})();
+</script>
+</body>
+</html>
